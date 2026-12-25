@@ -709,3 +709,28 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
   .js-reveal [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* QA fixes */
+.profile-frame { max-width: 340px; }
+.profile-frame img { aspect-ratio: 4 / 5; max-height: 460px; object-position: top; }
+.hero { padding: 56px 0 72px; }
+.timeline { position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 34px; bottom: 34px;
+  left: calc(150px + 18px + 9px);
+  width: 1px;
+  background: var(--border-strong);
+}
+.timeline-marker { position: relative; z-index: 1; box-shadow: 0 0 0 5px var(--bg); }
+.section-muted .timeline-marker { box-shadow: 0 0 0 5px var(--wash); }
+.cert-coverflow-stage { overflow: hidden; }
+.contact-link-primary > svg:first-child,
+.contact-link-primary > svg:last-child { color: #fff; }
+.nav-links a.nav-contact.is-active { background: var(--accent); color: #fff; }
+.cert-page .section-heading h1 { font-size: clamp(28px, 3.4vw, 36px); font-weight: 700; }
+@media (max-width: 560px) {
+  .timeline::before { left: 6px; }
+  .profile-frame { max-width: 300px; }
+}

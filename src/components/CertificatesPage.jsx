@@ -49,7 +49,7 @@ export default function CertificatesPage() {
       <main className="section cert-page">
         <div className="container">
           <header className="section-heading">
-            <h2>All Certificates</h2>
+            <h1>All Certificates</h1>
             <p>
               {certificates.length} certificates across security, data &amp; AI, IT
               support, marketing, and design. Click any certificate to enlarge it.

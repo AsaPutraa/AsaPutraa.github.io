@@ -32,13 +32,6 @@ export default function Certifications() {
     [total],
   );
 
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
-    const timer = window.setInterval(() => go(index + 1), 5000);
-    return () => window.clearInterval(timer);
-  }, [index, paused, go]);
 
   const onPointerDown = (event) => {
     dragStart.current = event.clientX;
