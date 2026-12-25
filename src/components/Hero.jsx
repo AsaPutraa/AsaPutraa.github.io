@@ -29,11 +29,11 @@ export default function Hero() {
         if (Math.abs(p - last) > 0.0005) {
           last = p;
           if (copyRef.current) {
-            copyRef.current.style.transform = `translate3d(0, ${p * -72}px, 0)`;
-            copyRef.current.style.opacity = String(1 - p * 0.55);
+            copyRef.current.style.transform = `translate3d(0, ${p * -112}px, 0)`;
+            copyRef.current.style.opacity = String(1 - p * 0.7);
           }
           if (frameRef.current) {
-            frameRef.current.style.transform = `translate3d(0, ${p * 46}px, 0) scale(${1 - p * 0.05}) rotate(${p * 1.6}deg)`;
+            frameRef.current.style.transform = `translate3d(0, ${p * 72}px, 0) scale(${1 - p * 0.05}) rotate(${p * 1.6}deg)`;
           }
           if (giantRef.current) {
             giantRef.current.style.transform = `translate3d(${p * -18}%, ${p * 30}px, 0)`;

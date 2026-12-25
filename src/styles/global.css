@@ -3301,3 +3301,15 @@ dd {
     animation: none;
   }
 }
+
+/* Hero fit: keep giant text + scroll cue inside first viewport */
+.hero {
+  min-height: calc(100svh - var(--nav-height));
+  padding: 56px 0 84px;
+}
+
+.hero-giant {
+  top: 9%;
+  bottom: auto;
+  -webkit-text-stroke: 1.5px rgba(11, 83, 148, 0.24);
+}
