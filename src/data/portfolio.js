@@ -71,28 +71,28 @@ export const portfolio = {
   certifications: {
     allUrl: "https://drive.google.com/drive/folders/14Hu8Ni3C0pxua8Z3c9m9odTtxEWZ67zr",
     items: [
-      { title: "Cyber Awareness Challenge 2026", issuer: "DoD", date: "2026" },
+      { title: "Cyber Awareness Challenge 2026", highlightImage: "cyber-awareness-2026.webp", issuer: "DoD", date: "2026" },
       { title: "Security Awareness Training (Free Course)", issuer: "OC Security Audit", date: "December 17, 2026" },
       {
-        title: "Cybersecurity Fundamentals",
+        title: "Cybersecurity Fundamentals", highlightImage: "cybersecurity-fundamentals.webp",
         issuer: "NullSec",
         date: "December 17, 2026",
         credential: { label: "ID", value: "NULLSEC-2026-FU62A3EC" },
       },
       {
-        title: "Risk Management Basics",
+        title: "Risk Management Basics", highlightImage: "risk-management-basics.webp",
         issuer: "Cybrary",
         date: "December 17, 2026",
         credential: { label: "Certificate No", value: "CC-f087afc0-3c4b-4373-b3d6-9742f1aa7a3a" },
       },
       {
-        title: "Phishing Defense Essentials",
+        title: "Phishing Defense Essentials", highlightImage: "phishing-defense-essentials.webp",
         issuer: "Wardably",
         date: "December 16, 2026",
         credential: { label: "ID", value: "WDB-2026-52103A36C66B1147CF45" },
       },
       {
-        title: "Logs Essentials",
+        title: "Logs Essentials", highlightImage: "logs-essentials.webp",
         issuer: "Elastic",
         date: "December 17, 2026",
         credential: { label: "Completion ID", value: "C286146" },
