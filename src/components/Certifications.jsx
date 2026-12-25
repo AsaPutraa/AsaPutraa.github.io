@@ -40,27 +40,6 @@ export default function Certifications() {
     return () => window.clearInterval(timer);
   }, [index, paused, go]);
 
-  const stageRef = useRef(null);
-
-  const onStageMove = (event) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    el.style.setProperty("--tilt-y", `${x * 7}deg`);
-    el.style.setProperty("--tilt-x", `${y * -5}deg`);
-    el.style.setProperty("--glow-x", `${(x + 0.5) * 100}%`);
-    el.style.setProperty("--glow-y", `${(y + 0.5) * 100}%`);
-  };
-
-  const onStageLeave = () => {
-    const el = stageRef.current;
-    if (!el) return;
-    el.style.setProperty("--tilt-y", "0deg");
-    el.style.setProperty("--tilt-x", "0deg");
-  };
-
   const onPointerDown = (event) => {
     dragStart.current = event.clientX;
   };
@@ -91,10 +70,7 @@ export default function Certifications() {
           onBlur={() => setPaused(false)}
         >
           <div
-            ref={stageRef}
             className="cert-coverflow-stage"
-            onPointerMove={onStageMove}
-            onPointerLeave={onStageLeave}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             role="group"

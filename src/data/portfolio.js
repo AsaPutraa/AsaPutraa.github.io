@@ -117,10 +117,8 @@ export const portfolio = {
 
 export const navigation = [
   { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certificates", href: "#certifications" },
   { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
 ];

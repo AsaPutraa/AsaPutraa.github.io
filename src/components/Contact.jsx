@@ -8,13 +8,12 @@ export default function Contact() {
     <section className="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="container contact-layout">
         <div className="contact-copy" data-reveal>
-          <p className="eyebrow">07 / Contact</p>
-          <h2 id="contact-heading">Let's Connect</h2>
+          <h2 id="contact-heading">Let's talk about your IT support needs</h2>
           <p>Terbuka untuk peluang entry-level IT Support dan Desktop Support di Jakarta dan Jabodetabek.</p>
         </div>
 
         <div className="contact-actions" aria-label="Contact Asa" data-reveal style={{ "--reveal-delay": "80ms" }}>
-          <a className="contact-link contact-link-primary" href={`mailto:${personal.email}`}>
+          <a className="contact-link" href={`mailto:${personal.email}`}>
             <Mail size={19} aria-hidden="true" />
             <span>
               <small>Email</small>
@@ -22,7 +21,7 @@ export default function Contact() {
             </span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <a className="contact-link" href={personal.whatsapp} target="_blank" rel="noreferrer">
+          <a className="contact-link contact-link-primary" href={personal.whatsapp} target="_blank" rel="noreferrer">
             <MessageCircle size={19} aria-hidden="true" />
             <span>
               <small>WhatsApp</small>

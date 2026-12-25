@@ -89,6 +89,9 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>
+              Contact
+            </a>
           </div>
         </div>
       </nav>
