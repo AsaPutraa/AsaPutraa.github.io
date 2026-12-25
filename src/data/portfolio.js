@@ -18,7 +18,7 @@ export const portfolio = {
   available: true,
   },
   about:
-    "With an Informatics degree and a Computer and Network Engineering (TKJ) foundation, I am building my career in IT Support. I handle Windows installation, software and drivers, hardware troubleshooting, and helping users resolve technical issues. I check problems step by step, test each fix directly, and document the result so similar issues can be resolved faster and more consistently.",
+    "Dengan latar belakang studi Informatika dan dasar Teknik Komputer dan Jaringan (TKJ), saya berfokus membangun karier di bidang IT Support. Saya terbiasa menangani instalasi Windows, software dan driver, troubleshooting perangkat keras, serta membantu pengguna menyelesaikan kendala teknis. Saya melakukan pemeriksaan secara bertahap, menguji solusi secara langsung, dan mencatat hasil penanganan agar masalah serupa dapat diselesaikan lebih cepat dan konsisten.",
   education: [
     {
       period: "2022 — 2026",
@@ -40,9 +40,9 @@ export const portfolio = {
       role: "Kerja Praktik — UI/UX",
       imageFile: "cazh-preview.webp",
       points: [
-        "Analyzed user needs and workflows for a web-based school assessment system.",
-        "Designed user flows, wireframes, and interactive prototypes in Figma.",
-        "Collaborated through the development flow until designs were ready for front-end implementation.",
+        "Menganalisis kebutuhan dan alur penggunaan sistem penilaian sekolah berbasis web.",
+        "Merancang user flow, wireframe, dan interactive prototype menggunakan Figma.",
+        "Berkolaborasi dalam alur pengembangan hingga desain siap diteruskan untuk implementasi front-end.",
       ],
     },
   ],
@@ -103,13 +103,13 @@ export const portfolio = {
         "System testing & troubleshooting",
       ],
       troubleshooting:
-        "When several sensors were not detected correctly, I checked solder joints, sensor condition, power supply, and program configuration step by step. Weak connections, faulty sensors, power issues, and configuration errors were fixed and retested until sensor readings ran stably.",
+        "Saat beberapa sensor tidak terdeteksi dengan benar, saya memeriksa sambungan solder, kondisi sensor, catu daya, dan konfigurasi program secara bertahap. Sambungan yang lemah, sensor bermasalah, gangguan daya, dan konfigurasi yang keliru diperbaiki lalu diuji ulang hingga pembacaan sensor berjalan stabil.",
       github: "https://github.com/AsaPutraa/quail-dashboard",
       gallery: [
-        { file: "iot-firebase.webp", label: "IoT Device & Sensors", type: "device" },
-        { file: "iot-dashboard.webp", label: "Internal Wiring", type: "wiring" },
-        { file: "iot-internal.webp", label: "Installed in the Cage", type: "dashboard" },
-        { file: "iot-device.webp", label: "Final Presentation", type: "database" },
+        { file: "iot-device.webp", label: "IoT Device", type: "device" },
+        { file: "iot-internal.webp", label: "Internal Wiring", type: "wiring" },
+        { file: "iot-dashboard.webp", label: "Web Dashboard", type: "dashboard" },
+        { file: "iot-firebase.webp", label: "Firebase Data", type: "database" },
       ],
     },
   ],
@@ -117,8 +117,10 @@ export const portfolio = {
 
 export const navigation = [
   { label: "About", href: "#about" },
+  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certificates", href: "#certifications" },
   { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];

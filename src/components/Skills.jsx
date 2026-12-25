@@ -1,65 +1,36 @@
+import { Check } from "lucide-react";
+import { portfolio } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 
-const groups = [
-  {
-    title: "Troubleshooting & OS",
-    skills: [
-      "Windows Troubleshooting",
-      "Windows Installation & Reinstallation",
-      "Software & Driver Installation",
-      "Microsoft Office Support",
-      "BIOS / UEFI",
-    ],
-  },
-  {
-    title: "Hardware & Devices",
-    skills: [
-      "Hardware Troubleshooting",
-      "PC Assembly & Hardware Upgrade",
-      "Android Device Troubleshooting",
-      "Backup & Storage Migration",
-    ],
-  },
-  {
-    title: "Networking",
-    skills: [
-      "Router & Access Point Configuration",
-      "Basic LAN Networking",
-      "Windows File Sharing",
-      "Basic Active Directory",
-    ],
-  },
-  {
-    title: "Tools & Remote Support",
-    skills: ["AnyDesk / TeamViewer", "Command Prompt / PowerShell", "Git / GitHub"],
-  },
-];
+function SkillGroup({ title, skills, primary = false }) {
+  return (
+    <div className={`skill-group ${primary ? "skill-group-primary" : ""}`}>
+      <h3>{title}</h3>
+      <ul>
+        {skills.map((skill, index) => (
+          <li key={skill} data-reveal style={{ "--reveal-delay": `${index * 60}ms` }}>
+            <Check size={16} aria-hidden="true" />
+            <span>{skill}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Skills() {
   return (
     <section className="section" id="skills" aria-labelledby="skills-heading">
       <div className="container">
         <SectionHeading
+          eyebrow="04 / Capabilities"
           title="Skills"
           id="skills-heading"
-          description="Practical support skills, grouped by the work they are used for."
+          description="Practical support skills first, followed by technologies I have worked with or studied."
         />
         <div className="skills-grid">
-          {groups.map((group, groupIndex) => (
-            <div
-              className="skill-group"
-              key={group.title}
-              data-reveal
-              style={{ "--reveal-delay": `${groupIndex * 60}ms` }}
-            >
-              <h3>{group.title}</h3>
-              <ul>
-                {group.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <SkillGroup title="IT Support" skills={portfolio.skills.itSupport} primary />
+          <SkillGroup title="Technical Familiarity" skills={portfolio.skills.technicalFamiliarity} />
         </div>
       </div>
     </section>

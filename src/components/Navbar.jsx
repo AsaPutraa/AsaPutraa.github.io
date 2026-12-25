@@ -41,8 +41,8 @@ export default function Navbar() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
 
-    const sections = [...navigation.map((item) => item.href), "#contact"]
-      .map((href) => document.querySelector(href))
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
       .filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -89,9 +89,6 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a className={`nav-contact ${activeHref === "#contact" ? "is-active" : ""}`} href="#contact" onClick={() => setOpen(false)}>
-              Contact
-            </a>
           </div>
         </div>
       </nav>
