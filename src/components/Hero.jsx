@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ArrowRight, Award, Github, MapPin, MoveRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import CvButton from "./CvButton";
@@ -10,12 +11,54 @@ const profileImages = import.meta.glob("../assets/profile/*", {
 
 export default function Hero() {
   const { personal } = portfolio;
+  const sectionRef = useRef(null);
+  const copyRef = useRef(null);
+  const frameRef = useRef(null);
+  const giantRef = useRef(null);
+  const blobRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let raf = 0;
+    let last = -1;
+    const loop = () => {
+      const section = sectionRef.current;
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+        if (Math.abs(p - last) > 0.0005) {
+          last = p;
+          if (copyRef.current) {
+            copyRef.current.style.transform = `translate3d(0, ${p * -72}px, 0)`;
+            copyRef.current.style.opacity = String(1 - p * 0.55);
+          }
+          if (frameRef.current) {
+            frameRef.current.style.transform = `translate3d(0, ${p * 46}px, 0) scale(${1 - p * 0.05}) rotate(${p * 1.6}deg)`;
+          }
+          if (giantRef.current) {
+            giantRef.current.style.transform = `translate3d(${p * -18}%, ${p * 30}px, 0)`;
+          }
+          if (blobRef.current) {
+            blobRef.current.style.transform = `translate3d(${p * 90}px, ${p * 130}px, 0) scale(${1 + p * 0.25})`;
+          }
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const profileImage = profileImages[`../assets/profile/${personal.profileImageFile}`];
 
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
+    <section className="hero" id="home" aria-labelledby="hero-title" ref={sectionRef}>
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-blob" ref={blobRef} />
+        <div className="hero-giant" ref={giantRef}>IT SUPPORT</div>
+        <div className="hero-gridlines" />
+      </div>
       <div className="container hero-grid">
-        <div className="hero-copy">
+        <div className="hero-copy" ref={copyRef}>
           <p className="hero-intro">{personal.greeting}</p>
           <h1 id="hero-title">{personal.name}</h1>
           <p className="hero-role">{personal.role}</p>
@@ -55,7 +98,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="profile-frame" aria-label="Profile image area">
+        <div className="profile-frame" aria-label="Profile image area" ref={frameRef}>
           <div className="profile-corner profile-corner-top" aria-hidden="true" />
           {profileImage ? (
             <img
@@ -72,6 +115,10 @@ export default function Hero() {
           )}
           <div className="profile-corner profile-corner-bottom" aria-hidden="true" />
         </div>
+      </div>
+      <div className="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i />
       </div>
     </section>
   );

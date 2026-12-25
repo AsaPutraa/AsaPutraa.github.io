@@ -3179,3 +3179,125 @@ dd {
     transition: none;
   }
 }
+
+/* Hero scroll moment (Scrolltide layered pattern, adapted) */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-blob {
+  position: absolute;
+  top: -220px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 143, 201, 0.32), rgba(11, 83, 148, 0.08) 58%, transparent 72%);
+  filter: blur(36px);
+  will-change: transform;
+  animation: hero-blob-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes hero-blob-breathe {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+.hero-giant {
+  position: absolute;
+  left: 2%;
+  bottom: 4%;
+  font-size: clamp(90px, 15vw, 230px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(11, 83, 148, 0.16);
+  will-change: transform;
+  user-select: none;
+}
+
+.hero-gridlines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(11, 83, 148, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 83, 148, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 38%, black 30%, transparent 78%);
+  animation: hero-grid-drift 26s linear infinite;
+}
+
+@keyframes hero-grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 72px 72px, 72px 72px; }
+}
+
+.hero .hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy,
+.profile-frame {
+  will-change: transform, opacity;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero-scroll-cue i {
+  display: block;
+  width: 1.5px;
+  height: 42px;
+  background: linear-gradient(var(--accent), transparent);
+  transform-origin: top;
+  animation: hero-cue-drop 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes hero-cue-drop {
+  0% { transform: scaleY(0); opacity: 0; }
+  35% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1) translateY(14px); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .hero-giant {
+    font-size: clamp(64px, 17vw, 120px);
+    bottom: 9%;
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .hero-gridlines,
+  .hero-scroll-cue i {
+    animation: none;
+  }
+}
