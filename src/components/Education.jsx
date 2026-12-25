@@ -11,8 +11,8 @@ export default function Education() {
             <article
               className="timeline-row"
               key={`${item.institution}-${item.period}`}
-              data-reveal
-              style={{ "--reveal-delay": `${index * 70}ms` }}
+              data-reveal="row"
+              style={{ "--reveal-delay": `${index * 65}ms` }}
             >
               <p className="timeline-period">{item.period}</p>
               <div className="timeline-marker" aria-hidden="true" />

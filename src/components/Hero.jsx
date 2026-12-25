@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight, Award, Github, MapPin, MoveRight } from "lucide-react";
+import { Award, Github, MapPin, MoveRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import CvButton from "./CvButton";
 
@@ -14,42 +14,48 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const copyRef = useRef(null);
   const frameRef = useRef(null);
-  const blobRef = useRef(null);
+  const bgLayerRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let raf = 0;
-    let last = -1;
-    const loop = () => {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
       const section = sectionRef.current;
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
-        if (Math.abs(p - last) > 0.0005) {
-          last = p;
-          if (copyRef.current) {
-            copyRef.current.style.transform = `translate3d(0, ${p * -112}px, 0)`;
-            copyRef.current.style.opacity = String(1 - p * 0.7);
-          }
-          if (frameRef.current) {
-            frameRef.current.style.transform = `translate3d(0, ${p * 72}px, 0) scale(${1 - p * 0.05}) rotate(${p * 1.6}deg)`;
-          }
-          if (blobRef.current) {
-            blobRef.current.style.transform = `translate3d(${p * 90}px, ${p * 130}px, 0) scale(${1 + p * 0.25})`;
-          }
-        }
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+
+      // Calm layered depth: subtle upward drift on copy, gentle push-in zoom on portrait & bg
+      if (copyRef.current) {
+        copyRef.current.style.transform = `translate3d(0, ${progress * -44}px, 0)`;
+        copyRef.current.style.opacity = String(Math.max(0.32, 1 - progress * 0.68));
       }
-      raf = requestAnimationFrame(loop);
+      if (frameRef.current) {
+        frameRef.current.style.transform = `translate3d(0, ${progress * 38}px, 0) scale(${1 + progress * 0.055})`;
+      }
+      if (bgLayerRef.current) {
+        bgLayerRef.current.style.transform = `translate3d(0, ${progress * 48}px, 0) scale(${1 + progress * 0.14})`;
+      }
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   const profileImage = profileImages[`../assets/profile/${personal.profileImageFile}`];
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title" ref={sectionRef}>
-      <div className="hero-bg" aria-hidden="true">
-        <div className="hero-blob" ref={blobRef} />
+      <div className="hero-bg" ref={bgLayerRef} aria-hidden="true">
+        <div className="hero-wash" />
         <div className="hero-gridlines" />
       </div>
       <div className="container hero-grid">
@@ -60,23 +66,19 @@ export default function Hero() {
           <p className="hero-summary">{personal.summary}</p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
-              View Projects
-              <ArrowRight size={17} aria-hidden="true" />
-            </a>
             <CvButton />
             <a className="button button-secondary" href="#certifications">
               <Award size={17} aria-hidden="true" />
               Certificates
             </a>
             <a
-              className="icon-link"
+              className="button button-secondary"
               href={personal.github}
               target="_blank"
               rel="noreferrer"
               aria-label="Open Asa's GitHub profile"
             >
-              <Github size={19} aria-hidden="true" />
+              <Github size={17} aria-hidden="true" />
               GitHub
             </a>
           </div>
@@ -110,10 +112,6 @@ export default function Hero() {
           )}
           <div className="profile-corner profile-corner-bottom" aria-hidden="true" />
         </div>
-      </div>
-      <div className="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <i />
       </div>
     </section>
   );

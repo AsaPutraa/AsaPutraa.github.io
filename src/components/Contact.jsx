@@ -7,14 +7,19 @@ export default function Contact() {
   return (
     <section className="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="container contact-layout">
-        <div className="contact-copy" data-reveal>
+        <div className="contact-copy" data-reveal="up">
           <p className="eyebrow">07 / Contact</p>
           <h2 id="contact-heading">Let's Connect</h2>
-          <p>Terbuka untuk peluang entry-level IT Support dan Desktop Support di Jakarta dan Jabodetabek.</p>
+          <p>Terbuka untuk berbagai peluang di bidang IT, teknis, dan problem solving — siap ditempatkan di mana saja.</p>
         </div>
 
-        <div className="contact-actions" aria-label="Contact Asa" data-reveal style={{ "--reveal-delay": "80ms" }}>
-          <a className="contact-link contact-link-primary" href={`mailto:${personal.email}`}>
+        <div className="contact-actions" aria-label="Contact Asa">
+          <a
+            className="contact-link contact-link-primary"
+            href={`mailto:${personal.email}`}
+            data-reveal="up"
+            style={{ "--reveal-delay": "0ms" }}
+          >
             <Mail size={19} aria-hidden="true" />
             <span>
               <small>Email</small>
@@ -22,7 +27,14 @@ export default function Contact() {
             </span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <a className="contact-link" href={personal.whatsapp} target="_blank" rel="noreferrer">
+          <a
+            className="contact-link"
+            href={personal.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            data-reveal="up"
+            style={{ "--reveal-delay": "55ms" }}
+          >
             <MessageCircle size={19} aria-hidden="true" />
             <span>
               <small>WhatsApp</small>
@@ -30,7 +42,14 @@ export default function Contact() {
             </span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <a className="contact-link" href={personal.github} target="_blank" rel="noreferrer">
+          <a
+            className="contact-link"
+            href={personal.github}
+            target="_blank"
+            rel="noreferrer"
+            data-reveal="up"
+            style={{ "--reveal-delay": "110ms" }}
+          >
             <Github size={19} aria-hidden="true" />
             <span>
               <small>GitHub</small>
@@ -40,7 +59,7 @@ export default function Contact() {
           </a>
         </div>
 
-        <div className="contact-status" aria-label="Location and availability" data-reveal style={{ "--reveal-delay": "140ms" }}>
+        <div className="contact-status" aria-label="Location and availability" data-reveal="up" style={{ "--reveal-delay": "160ms" }}>
           <span>
             <MapPin size={16} aria-hidden="true" />
             {personal.location}

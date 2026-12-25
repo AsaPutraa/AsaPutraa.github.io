@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navigation, portfolio } from "../data/portfolio";
 
@@ -6,6 +6,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("");
+  const progressRef = useRef(null);
 
   useEffect(() => {
     const closeOnEscape = (event) => {
@@ -32,10 +33,33 @@ export default function Navbar() {
   }, [open]);
 
   useEffect(() => {
-    const updateScrolledState = () => setScrolled(window.scrollY > 10);
-    updateScrolledState();
-    window.addEventListener("scroll", updateScrolledState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrolledState);
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled(y > 10);
+
+      if (progressRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -62,7 +86,7 @@ export default function Navbar() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav className="container navbar" aria-label="Main navigation">
         <a className="brand" href="#home" aria-label={`${portfolio.personal.name}, home`}>
-<span className="brand-name">{portfolio.personal.name}</span>
+          <span className="brand-name">{portfolio.personal.name}</span>
         </a>
 
         <button
@@ -92,6 +116,14 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
+      {open && (
+        <div
+          className="nav-backdrop"
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+        />
+      )}
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 }

@@ -621,6 +621,9 @@ export const certificates = [
 export const certificateCategories = ["All", "Security", "Data & AI", "IT Support & Tools", "Marketing & Design"];
 
 export const driveThumbnail = (driveId, width = 800) =>
+  `https://lh3.googleusercontent.com/d/${driveId}=w${width}`;
+
+export const driveThumbnailFallback = (driveId, width = 800) =>
   `https://drive.google.com/thumbnail?id=${driveId}&sz=w${width}`;
 
 export const driveFileUrl = (driveId) =>

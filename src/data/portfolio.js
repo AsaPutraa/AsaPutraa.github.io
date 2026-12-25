@@ -2,15 +2,15 @@ export const portfolio = {
   personal: {
     name: "Asa Putra Pratama",
     greeting: "Hello, I'm",
-    role: "IT Support & Technical Troubleshooting",
+    role: "IT & Technical Problem Solver",
     summary:
-      "Informatics background with a Computer and Network Engineering foundation, focused on practical hardware, software, and Windows troubleshooting while supporting users clearly and patiently.",
+      "Informatics background with a Computer and Network Engineering foundation. I enjoy solving technical problems end-to-end — from coding and customizing scripts or web apps to troubleshooting software, hardware, and IT systems until they work reliably.",
     location: "Brebes, Central Java",
-    relocation: "Open to Relocate — Jakarta & Greater Jakarta",
+    relocation: "Open to Relocate — Anywhere",
     availability: "Available Immediately",
     email: "asaputrapratama.05@gmail.com",
     github: "https://github.com/AsaPutraa",
-    whatsapp: "https://wa.me/6287787039735?text=Halo%20Asa%2C%20saya%20menghubungi%20Anda%20terkait%20peluang%20IT%20Support.",
+    whatsapp: "https://wa.me/6287787039735?text=Halo%20Asa%2C%20saya%20menghubungi%20Anda%20terkait%20peluang%20di%20bidang%20IT.",
     profileImageFile: "profile.webp",
   },
   cv: {
@@ -18,7 +18,7 @@ export const portfolio = {
   available: true,
   },
   about:
-    "Dengan latar belakang studi Informatika dan dasar Teknik Komputer dan Jaringan (TKJ), saya berfokus membangun karier di bidang IT Support. Saya terbiasa menangani instalasi Windows, software dan driver, troubleshooting perangkat keras, serta membantu pengguna menyelesaikan kendala teknis. Saya melakukan pemeriksaan secara bertahap, menguji solusi secara langsung, dan mencatat hasil penanganan agar masalah serupa dapat diselesaikan lebih cepat dan konsisten.",
+    "Dengan latar belakang S1 Informatika dan dasar Teknik Komputer dan Jaringan (TKJ), saya terbiasa menangani berbagai kebutuhan di bidang IT secara menyeluruh — mulai dari mengulik dan memodifikasi kode, membangun solusi berbasis web atau otomasi, hingga instalasi sistem serta troubleshooting software maupun hardware. Kekuatan utama saya adalah penyelesaian masalah secara tuntas: saya tidak malas menelusuri akar kendala, bereksperimen dan menguji perbaikan secara langsung, lalu memastikan hasilnya berjalan stabil.",
   education: [
     {
       period: "2022 — 2026",
@@ -35,6 +35,15 @@ export const portfolio = {
   ],
   experience: [
     {
+      period: "2022 — Sekarang",
+      company: "Freelance / Mandiri",
+      role: "Technical Repair & Troubleshooting",
+      points: [
+        "Menangani diagnosis dan perbaikan software maupun hardware secara mandiri, terutama smartphone, serta laptop dan perangkat elektronik lainnya.",
+        "Melakukan instalasi ulang, penggantian komponen dasar, dan uji kestabilan sebelum perangkat digunakan kembali.",
+      ],
+    },
+    {
       period: "Jul 2025 — Sep 2025",
       company: "PT Cazh Teknologi Inovasi",
       role: "Kerja Praktik — UI/UX",
@@ -47,25 +56,34 @@ export const portfolio = {
     },
   ],
   skills: {
-    itSupport: [
-      "Windows Troubleshooting",
-      "Windows Installation & Reinstallation",
-      "Software & Driver Installation",
-      "Microsoft Office Support",
-      "Android Device Troubleshooting",
+    problemSolving: [
+      "Software Troubleshooting",
       "Hardware Troubleshooting",
-    ],
-    technicalFamiliarity: [
+      "Android Device Troubleshooting",
       "PC Assembly & Hardware Upgrade",
-      "Router & Access Point Configuration",
+      "Backup & Storage Migration",
+      "BIOS / UEFI",
+    ],
+    codingAndTools: [
+      "Code Modification & Debugging",
+      "Web & Script Customization",
+      "IoT & Sensor Integration",
+      "Command Prompt / PowerShell",
+      "Git / GitHub",
+      "UI/UX Prototyping (Figma)",
+    ],
+    systems: [
+      "Windows Installation & Reinstallation",
+      "Windows Troubleshooting",
+      "Software & Driver Setup",
+      "Microsoft Office Support",
+    ],
+    networking: [
+      "Router & AP Configuration",
       "Basic LAN Networking",
       "Windows File Sharing",
       "Basic Active Directory",
-      "BIOS / UEFI",
-      "Backup & Storage Migration",
       "AnyDesk / TeamViewer",
-      "Command Prompt / PowerShell",
-      "Git / GitHub",
     ],
   },
   certifications: [

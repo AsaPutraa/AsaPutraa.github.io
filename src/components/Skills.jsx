@@ -1,36 +1,45 @@
-import { Check } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 
-function SkillGroup({ title, skills, primary = false }) {
-  return (
-    <div className={`skill-group ${primary ? "skill-group-primary" : ""}`}>
-      <h3>{title}</h3>
-      <ul>
-        {skills.map((skill, index) => (
-          <li key={skill} data-reveal style={{ "--reveal-delay": `${index * 60}ms` }}>
-            <Check size={16} aria-hidden="true" />
-            <span>{skill}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const skillGroups = [
+  { key: "problemSolving", num: "01", title: "Troubleshooting & Devices", delay: "0ms" },
+  { key: "codingAndTools", num: "02", title: "Coding, Web & Tools", delay: "55ms" },
+  { key: "systems", num: "03", title: "Systems & Software", delay: "110ms" },
+  { key: "networking", num: "04", title: "Networking & Remote", delay: "165ms" },
+];
 
 export default function Skills() {
   return (
     <section className="section" id="skills" aria-labelledby="skills-heading">
       <div className="container">
-        <SectionHeading
-          eyebrow="04 / Capabilities"
-          title="Skills"
-          id="skills-heading"
-          description="Practical support skills first, followed by technologies I have worked with or studied."
-        />
-        <div className="skills-grid">
-          <SkillGroup title="IT Support" skills={portfolio.skills.itSupport} primary />
-          <SkillGroup title="Technical Familiarity" skills={portfolio.skills.technicalFamiliarity} />
+        <SectionHeading eyebrow="04 / Capabilities" title="Skills" id="skills-heading" />
+        <div className="skills-index" role="list">
+          {skillGroups.map(({ key, num, title, delay }) => (
+            <div
+              className="skills-index-row"
+              role="listitem"
+              key={key}
+              data-reveal="row"
+              style={{ "--reveal-delay": delay }}
+            >
+              <span className="skills-index-num" aria-hidden="true">
+                {num}
+              </span>
+              <h3 className="skills-index-title">{title}</h3>
+              <p className="skills-index-items">
+                {portfolio.skills[key].map((skill, i) => (
+                  <span className="skills-index-item" key={skill}>
+                    {skill}
+                    {i < portfolio.skills[key].length - 1 && (
+                      <i className="skills-index-sep" aria-hidden="true">
+                        ·
+                      </i>
+                    )}
+                  </span>
+                ))}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
