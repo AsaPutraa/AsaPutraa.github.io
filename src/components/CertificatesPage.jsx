@@ -105,15 +105,6 @@ export default function CertificatesPage() {
           </ul>
 
           <div className="certifications-footer">
-            <a
-              className="button button-secondary"
-              href={portfolio.certificatesDriveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Drive folder
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
           </div>
         </div>
       </main>
