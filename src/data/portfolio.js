@@ -68,6 +68,44 @@ export const portfolio = {
       "Git / GitHub",
     ],
   },
+  certifications: {
+    allUrl: "https://drive.google.com/drive/folders/14Hu8Ni3C0pxua8Z3c9m9odTtxEWZ67zr",
+    items: [
+      { title: "Cyber Awareness Challenge 2026", issuer: "DoD", date: "2026" },
+      { title: "Security Awareness Training (Free Course)", issuer: "OC Security Audit", date: "December 17, 2026" },
+      {
+        title: "Cybersecurity Fundamentals",
+        issuer: "NullSec",
+        date: "December 17, 2026",
+        credential: { label: "ID", value: "NULLSEC-2026-FU62A3EC" },
+      },
+      {
+        title: "Risk Management Basics",
+        issuer: "Cybrary",
+        date: "December 17, 2026",
+        credential: { label: "Certificate No", value: "CC-f087afc0-3c4b-4373-b3d6-9742f1aa7a3a" },
+      },
+      {
+        title: "Phishing Defense Essentials",
+        issuer: "Wardably",
+        date: "December 16, 2026",
+        credential: { label: "ID", value: "WDB-2026-52103A36C66B1147CF45" },
+      },
+      {
+        title: "Logs Essentials",
+        issuer: "Elastic",
+        date: "December 17, 2026",
+        credential: { label: "Completion ID", value: "C286146" },
+      },
+      { title: "Terminal Dasar", issuer: "KelasGratis", date: "December 16, 2026" },
+      {
+        title: "Claude Code 101",
+        issuer: "Anthropic (Claude Academy)",
+        verifyUrl: "https://academy.claude.com/verify/34ebe084e6a1bef49053d922639d19be",
+      },
+      { title: "Advanced SQL", issuer: "Kaggle", date: "December 15, 2026" },
+    ],
+  },
   projects: [
     {
       featured: true,
@@ -108,6 +146,7 @@ export const navigation = [
   { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Certificates", href: "#certifications" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];

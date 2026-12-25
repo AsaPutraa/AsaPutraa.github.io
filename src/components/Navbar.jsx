@@ -44,14 +44,17 @@ export default function Navbar() {
     const sections = navigation
       .map((item) => document.querySelector(item.href))
       .filter(Boolean);
+    const inView = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveHref(`#${visible.target.id}`);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) inView.add(entry.target);
+          else inView.delete(entry.target);
+        });
+        const current = sections.filter((section) => inView.has(section)).pop();
+        if (current) setActiveHref(`#${current.id}`);
       },
-      { rootMargin: "-28% 0px -62% 0px", threshold: [0, 0.1, 0.25] },
+      { rootMargin: "-28% 0px -62% 0px", threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));

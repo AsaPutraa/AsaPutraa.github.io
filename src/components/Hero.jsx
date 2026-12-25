@@ -27,6 +27,9 @@ export default function Hero() {
               <ArrowRight size={17} aria-hidden="true" />
             </a>
             <CvButton />
+            <a className="button button-ghost" href="#certifications">
+              Certificates
+            </a>
             <a
               className="icon-link"
               href={personal.github}

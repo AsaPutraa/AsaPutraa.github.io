@@ -289,6 +289,17 @@ dd {
   color: var(--accent);
 }
 
+.button-ghost {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .button-small {
   min-height: 36px;
   padding-inline: 13px;
@@ -351,6 +362,7 @@ dd {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 35px;
@@ -781,6 +793,73 @@ dd {
   flex: 0 0 auto;
   margin-top: 2px;
   color: var(--accent);
+}
+
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  list-style: none;
+}
+
+.certificate-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 26px 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+}
+
+.certificate-card h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.certificate-issuer {
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.certificate-date,
+.certificate-credential {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.certificate-credential {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.certificate-verify {
+  display: inline-flex;
+  min-height: 44px;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.certificate-verify:hover {
+  text-decoration: underline;
+}
+
+.certificate-all {
+  margin-top: 32px;
 }
 
 .featured-project {
@@ -2314,6 +2393,32 @@ dd {
 
   .profile-frame {
     width: min(30vw, 190px);
+  }
+}
+
+@media (max-width: 860px) {
+  .certificate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .certificate-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .certificate-card {
+    padding: 22px 18px;
+  }
+
+  .hero-actions .button-ghost {
+    grid-column: 1 / -1;
+  }
+
+  .certificate-all {
+    width: 100%;
+    margin-top: 24px;
   }
 }
 
