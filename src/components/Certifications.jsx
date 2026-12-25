@@ -16,12 +16,16 @@ const featured = portfolio.certifications.map((cert) => {
 export default function Certifications() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [direction, setDirection] = useState(1);
   const total = featured.length;
   const active = featured[index];
 
   const go = useCallback(
-    (next) => setIndex(((next % total) + total) % total),
-    [total],
+    (next) => {
+      setDirection(next >= index || next === 0 ? 1 : -1);
+      setIndex(((next % total) + total) % total);
+    },
+    [total, index],
   );
 
   useEffect(() => {
@@ -53,6 +57,7 @@ export default function Certifications() {
             {active.driveId && (
               <img
                 key={active.driveId}
+                className={direction >= 0 ? "cert-slide-next" : "cert-slide-prev"}
                 src={driveThumbnail(active.driveId, 1200)}
                 alt={`${active.title} certificate from ${active.issuer}`}
                 loading="lazy"
@@ -76,7 +81,12 @@ export default function Certifications() {
               <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
-          <div className="cert-carousel-caption" aria-live="polite">
+          <div
+            key={`progress-${index}`}
+            className={`cert-carousel-progress ${paused ? "is-paused" : ""}`}
+            aria-hidden="true"
+          />
+          <div className="cert-carousel-caption" aria-live="polite" key={`caption-${index}`}>
             <div>
               <h3>{active.title}</h3>
               <p>

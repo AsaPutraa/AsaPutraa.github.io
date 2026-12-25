@@ -79,8 +79,8 @@ export default function CertificatesPage() {
           </div>
 
           <ul className="cert-gallery">
-            {visible.map((cert) => (
-              <li key={cert.driveId}>
+            {visible.map((cert, i) => (
+              <li key={`${category}-${cert.driveId}`} style={{ "--stagger": `${Math.min(i, 24) * 45}ms` }}>
                 <button
                   type="button"
                   className="cert-gallery-card"
