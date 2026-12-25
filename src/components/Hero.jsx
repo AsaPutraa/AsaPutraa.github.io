@@ -14,7 +14,6 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const copyRef = useRef(null);
   const frameRef = useRef(null);
-  const giantRef = useRef(null);
   const blobRef = useRef(null);
 
   useEffect(() => {
@@ -35,9 +34,6 @@ export default function Hero() {
           if (frameRef.current) {
             frameRef.current.style.transform = `translate3d(0, ${p * 72}px, 0) scale(${1 - p * 0.05}) rotate(${p * 1.6}deg)`;
           }
-          if (giantRef.current) {
-            giantRef.current.style.transform = `translate3d(${p * -18}%, ${p * 30}px, 0)`;
-          }
           if (blobRef.current) {
             blobRef.current.style.transform = `translate3d(${p * 90}px, ${p * 130}px, 0) scale(${1 + p * 0.25})`;
           }
@@ -54,7 +50,6 @@ export default function Hero() {
     <section className="hero" id="home" aria-labelledby="hero-title" ref={sectionRef}>
       <div className="hero-bg" aria-hidden="true">
         <div className="hero-blob" ref={blobRef} />
-        <div className="hero-giant" ref={giantRef}>IT SUPPORT</div>
         <div className="hero-gridlines" />
       </div>
       <div className="container hero-grid">
