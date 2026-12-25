@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import { certificates, driveThumbnail } from "../data/certificates";
@@ -13,19 +13,23 @@ const featured = portfolio.certifications.map((cert) => {
   return { ...cert, driveId: match?.driveId };
 });
 
+function offsetFor(index, active, total) {
+  let offset = index - active;
+  if (offset > total / 2) offset -= total;
+  if (offset < -total / 2) offset += total;
+  return offset;
+}
+
 export default function Certifications() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [direction, setDirection] = useState(1);
+  const dragStart = useRef(null);
   const total = featured.length;
   const active = featured[index];
 
   const go = useCallback(
-    (next) => {
-      setDirection(next >= index || next === 0 ? 1 : -1);
-      setIndex(((next % total) + total) % total);
-    },
-    [total, index],
+    (next) => setIndex(((next % total) + total) % total),
+    [total],
   );
 
   useEffect(() => {
@@ -35,6 +39,18 @@ export default function Certifications() {
     const timer = window.setInterval(() => go(index + 1), 5000);
     return () => window.clearInterval(timer);
   }, [index, paused, go]);
+
+  const onPointerDown = (event) => {
+    dragStart.current = event.clientX;
+  };
+
+  const onPointerUp = (event) => {
+    if (dragStart.current === null) return;
+    const delta = event.clientX - dragStart.current;
+    dragStart.current = null;
+    if (Math.abs(delta) < 48) return;
+    go(index + (delta < 0 ? 1 : -1));
+  };
 
   return (
     <section className="section section-muted" id="certifications" aria-labelledby="certifications-heading">
@@ -46,74 +62,100 @@ export default function Certifications() {
           description="Selected certifications relevant to IT support, security awareness, and technical troubleshooting."
         />
         <div
-          className="cert-carousel"
+          className="cert-coverflow"
           data-reveal
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="cert-carousel-main">
-            {active.driveId && (
-              <img
-                key={active.driveId}
-                className={direction >= 0 ? "cert-slide-next" : "cert-slide-prev"}
-                src={driveThumbnail(active.driveId, 1200)}
-                alt={`${active.title} certificate from ${active.issuer}`}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
+          <div
+            className="cert-coverflow-stage"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Featured certificates"
+          >
+            {featured.map((cert, i) => {
+              const offset = offsetFor(i, index, total);
+              const abs = Math.abs(offset);
+              if (abs > 2) return null;
+              return (
+                <button
+                  key={`${cert.issuer}-${cert.title}`}
+                  type="button"
+                  className={`cert-coverflow-card ${offset === 0 ? "is-active" : ""}`}
+                  style={{
+                    transform: `translate(-50%, -50%) translateX(${offset * 57}%) scale(${1 - abs * 0.17}) rotateY(${offset * -17}deg)`,
+                    zIndex: 10 - abs,
+                    opacity: 1 - abs * 0.32,
+                    filter: `brightness(${1 - abs * 0.14})`,
+                  }}
+                  aria-label={
+                    offset === 0
+                      ? `${cert.title} certificate from ${cert.issuer}`
+                      : `Show ${cert.title}`
+                  }
+                  aria-hidden={abs > 1}
+                  tabIndex={abs > 1 ? -1 : 0}
+                  onClick={() => go(i)}
+                >
+                  {cert.driveId && (
+                    <img
+                      src={driveThumbnail(cert.driveId, 1000)}
+                      alt={offset === 0 ? `${cert.title} certificate from ${cert.issuer}` : ""}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="cert-coverflow-caption" aria-live="polite" key={`caption-${index}`}>
+            <h3>{active.title}</h3>
+            <p>
+              {active.issuer} · {active.date}
+              {active.credentialId ? ` · ID: ${active.credentialId}` : ""}
+            </p>
+          </div>
+
+          <div className="cert-coverflow-controls">
             <button
-              className="cert-carousel-arrow cert-carousel-prev"
               type="button"
+              className="cert-coverflow-arrow"
               aria-label="Previous certificate"
               onClick={() => go(index - 1)}
             >
               <ArrowLeft size={18} aria-hidden="true" />
             </button>
+            <div className="cert-coverflow-dots" role="tablist" aria-label="Choose certificate">
+              {featured.map((cert, i) => (
+                <button
+                  key={`${cert.issuer}-${cert.title}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Show ${cert.title}`}
+                  className={i === index ? "is-active" : ""}
+                  onClick={() => go(i)}
+                />
+              ))}
+            </div>
+            <span className="cert-carousel-count">
+              {index + 1} / {total}
+            </span>
             <button
-              className="cert-carousel-arrow cert-carousel-next"
               type="button"
+              className="cert-coverflow-arrow"
               aria-label="Next certificate"
               onClick={() => go(index + 1)}
             >
               <ArrowRight size={18} aria-hidden="true" />
             </button>
-          </div>
-          <div
-            key={`progress-${index}`}
-            className={`cert-carousel-progress ${paused ? "is-paused" : ""}`}
-            aria-hidden="true"
-          />
-          <div className="cert-carousel-caption" aria-live="polite" key={`caption-${index}`}>
-            <div>
-              <h3>{active.title}</h3>
-              <p>
-                {active.issuer} · {active.date}
-                {active.credentialId ? ` · ID: ${active.credentialId}` : ""}
-              </p>
-            </div>
-            <span className="cert-carousel-count">
-              {index + 1} / {total}
-            </span>
-          </div>
-          <div className="cert-carousel-thumbs" role="tablist" aria-label="Featured certificates">
-            {featured.map((cert, i) => (
-              <button
-                key={`${cert.issuer}-${cert.title}`}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`Show ${cert.title}`}
-                className={i === index ? "is-active" : ""}
-                onClick={() => go(i)}
-              >
-                {cert.driveId && (
-                  <img src={driveThumbnail(cert.driveId, 200)} alt="" loading="lazy" decoding="async" />
-                )}
-              </button>
-            ))}
           </div>
         </div>
         <div className="certifications-footer" data-reveal>
