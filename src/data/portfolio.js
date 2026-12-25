@@ -71,39 +71,40 @@ export const portfolio = {
   certifications: {
     allUrl: "https://drive.google.com/drive/folders/14Hu8Ni3C0pxua8Z3c9m9odTtxEWZ67zr",
     items: [
-      { title: "Cyber Awareness Challenge 2026", highlightImage: "cyber-awareness-2026.webp", issuer: "DoD", date: "2026" },
-      { title: "Security Awareness Training (Free Course)", issuer: "OC Security Audit", date: "December 17, 2026" },
+      { title: "Cyber Awareness Challenge 2026", image: "cyber-awareness-2026.webp", issuer: "DoD", date: "2026" },
+      { title: "Security Awareness Training (Free Course)", image: "security-awareness-training.webp", issuer: "OC Security Audit", date: "December 17, 2026" },
       {
-        title: "Cybersecurity Fundamentals", highlightImage: "cybersecurity-fundamentals.webp",
+        title: "Cybersecurity Fundamentals", image: "cybersecurity-fundamentals.webp",
         issuer: "NullSec",
         date: "December 17, 2026",
         credential: { label: "ID", value: "NULLSEC-2026-FU62A3EC" },
       },
       {
-        title: "Risk Management Basics", highlightImage: "risk-management-basics.webp",
+        title: "Risk Management Basics", image: "risk-management-basics.webp",
         issuer: "Cybrary",
         date: "December 17, 2026",
         credential: { label: "Certificate No", value: "CC-f087afc0-3c4b-4373-b3d6-9742f1aa7a3a" },
       },
       {
-        title: "Phishing Defense Essentials", highlightImage: "phishing-defense-essentials.webp",
+        title: "Phishing Defense Essentials", image: "phishing-defense-essentials.webp",
         issuer: "Wardably",
         date: "December 16, 2026",
         credential: { label: "ID", value: "WDB-2026-52103A36C66B1147CF45" },
       },
       {
-        title: "Logs Essentials", highlightImage: "logs-essentials.webp",
+        title: "Logs Essentials", image: "logs-essentials.webp",
         issuer: "Elastic",
         date: "December 17, 2026",
         credential: { label: "Completion ID", value: "C286146" },
       },
-      { title: "Terminal Dasar", issuer: "KelasGratis", date: "December 16, 2026" },
+      { title: "Terminal Dasar", image: "terminal-dasar.webp", issuer: "KelasGratis", date: "December 16, 2026" },
       {
         title: "Claude Code 101",
+        image: "claude-code-101.webp",
         issuer: "Anthropic (Claude Academy)",
         verifyUrl: "https://academy.claude.com/verify/34ebe084e6a1bef49053d922639d19be",
       },
-      { title: "Advanced SQL", issuer: "Kaggle", date: "December 15, 2026" },
+      { title: "Advanced SQL", image: "advanced-sql.webp", issuer: "Kaggle", date: "December 15, 2026" },
     ],
   },
   projects: [

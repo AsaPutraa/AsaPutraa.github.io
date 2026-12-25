@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
@@ -9,10 +9,16 @@ const certificateImages = import.meta.glob("../assets/certificates/*.{webp,jpg,j
   import: "default",
 });
 
-const INITIAL_SLIDE = 1;
+const SWIPE_DISTANCE = 45;
+
+// Shortest distance from the active slide, so the last slide sits left of the first.
+function slideOffset(index, active, count) {
+  const half = Math.floor(count / 2);
+  return ((((index - active + half) % count) + count) % count) - half;
+}
 
 function CertificateVisual({ item }) {
-  const image = certificateImages[`../assets/certificates/${item.highlightImage}`];
+  const image = certificateImages[`../assets/certificates/${item.image}`];
 
   if (image) {
     return <img src={image} alt={`${item.title} certificate from ${item.issuer}`} decoding="async" draggable="false" />;
@@ -27,7 +33,7 @@ function CertificateVisual({ item }) {
   );
 }
 
-function CertificateMeta({ item }) {
+function CertificateMeta({ item, linkTabIndex }) {
   return (
     <p className="certificate-meta">
       {[item.issuer, item.date].filter(Boolean).join(" · ")}
@@ -35,6 +41,11 @@ function CertificateMeta({ item }) {
         <span>
           {item.credential.label}: {item.credential.value}
         </span>
+      )}
+      {item.verifyUrl && (
+        <a href={item.verifyUrl} target="_blank" rel="noopener noreferrer" tabIndex={linkTabIndex}>
+          Verify
+        </a>
       )}
     </p>
   );
@@ -82,48 +93,87 @@ function CertificateDialog({ item, onClose }) {
 
 export default function Certifications() {
   const { items, allUrl } = portfolio.certifications;
-  const highlights = items.filter((item) => item.highlightImage);
-  const others = items.filter((item) => !item.highlightImage);
-  const slideCount = highlights.length + (others.length ? 1 : 0);
+  const count = items.length;
 
   const trackRef = useRef(null);
-  const frameRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(INITIAL_SLIDE);
+  const dragRef = useRef({ startX: null, moved: false });
+  const [position, setPosition] = useState({ active: 0, previous: 0 });
+  const [dragX, setDragX] = useState(0);
   const [selected, setSelected] = useState(null);
+  const { active, previous } = position;
 
-  const goTo = (index, behavior) => {
+  // Wraps around in both directions, so the gallery never reaches an end.
+  const goTo = (index) =>
+    setPosition((current) => ({ active: ((index % count) + count) % count, previous: current.active }));
+  const step = (direction) =>
+    setPosition((current) => ({ active: (current.active + direction + count) % count, previous: current.active }));
+
+  useEffect(() => {
     const track = trackRef.current;
-    const slide = track?.children[Math.max(0, Math.min(index, slideCount - 1))];
-    if (!slide) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({
-      left: slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2,
-      behavior: behavior ?? (reducedMotion ? "auto" : "smooth"),
-    });
+    if (track.contains(document.activeElement)) {
+      track.querySelector(".is-active .certificate-card").focus({ preventScroll: true });
+    }
+  }, [active]);
+
+  // Trackpad sideways scrolling: one gesture moves one certificate.
+  useEffect(() => {
+    const track = trackRef.current;
+    let locked = false;
+    let timer = 0;
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        locked = false;
+      }, 180);
+      if (locked || Math.abs(event.deltaX) < 8) return;
+      locked = true;
+      step(Math.sign(event.deltaX));
+    };
+    track.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      clearTimeout(timer);
+      track.removeEventListener("wheel", onWheel);
+    };
+  }, [count]);
+
+  const handlePointerDown = (event) => {
+    if (event.button !== 0) return;
+    dragRef.current = { startX: event.clientX, moved: false };
   };
 
-  useLayoutEffect(() => {
-    goTo(INITIAL_SLIDE, "auto");
-    return () => cancelAnimationFrame(frameRef.current);
-  }, []);
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current;
+    if (drag.startX === null) return;
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) < 8) return;
+    if (!drag.moved) event.currentTarget.setPointerCapture(event.pointerId);
+    drag.moved = true;
+    setDragX(distance);
+  };
 
-  const handleScroll = () => {
-    cancelAnimationFrame(frameRef.current);
-    frameRef.current = requestAnimationFrame(() => {
-      const track = trackRef.current;
-      if (!track) return;
-      const center = track.scrollLeft + track.clientWidth / 2;
-      const distances = Array.from(track.children, (slide) =>
-        Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center),
-      );
-      setActiveIndex(distances.indexOf(Math.min(...distances)));
-    });
+  const handlePointerEnd = (event) => {
+    const drag = dragRef.current;
+    if (drag.startX === null) return;
+    const distance = event.clientX - drag.startX;
+    drag.startX = null;
+    setDragX(0);
+    if (event.type === "pointerup" && Math.abs(distance) >= SWIPE_DISTANCE) step(distance < 0 ? 1 : -1);
+  };
+
+  // A drag must not also count as a click on the card underneath.
+  const handleClickCapture = (event) => {
+    if (dragRef.current.moved && event.detail !== 0) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
   };
 
   const handleKeyDown = (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+    step(event.key === "ArrowRight" ? 1 : -1);
   };
 
   return (
@@ -136,70 +186,80 @@ export default function Certifications() {
           description="Selected certifications relevant to IT support, security awareness, and technical troubleshooting."
         />
 
-        <div className="certificate-carousel" role="group" aria-roledescription="carousel" aria-label="Highlighted certificates" data-reveal>
-          <ul className="certificate-track" ref={trackRef} onScroll={handleScroll} onKeyDown={handleKeyDown}>
-            {highlights.map((item, index) => (
-              <li className={`certificate-slide ${index === activeIndex ? "is-active" : ""}`} key={item.title}>
-                <button
-                  className="certificate-card"
-                  type="button"
-                  aria-label={`View ${item.title} certificate`}
-                  onClick={() => (index === activeIndex ? setSelected(item) : goTo(index))}
+        <div
+          className="certificate-carousel"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Certificates"
+          onKeyDown={handleKeyDown}
+          data-reveal
+        >
+          <ul
+            className={`certificate-track ${dragX ? "is-dragging" : ""}`}
+            ref={trackRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+            onClickCapture={handleClickCapture}
+          >
+            {items.map((item, index) => {
+              const offset = slideOffset(index, active, count);
+              const isActive = offset === 0;
+              // A slide moving from one far side to the other must jump, not fly across.
+              const wrapped = Math.abs(offset - slideOffset(index, previous, count)) > count / 2;
+              return (
+                <li
+                  className={`certificate-slide ${isActive ? "is-active" : ""} ${Math.abs(offset) > 2 ? "is-far" : ""}`}
+                  key={item.title}
+                  aria-hidden={isActive ? undefined : "true"}
+                  style={{
+                    "--offset": offset,
+                    "--drag": `${dragX}px`,
+                    transition: wrapped ? "none" : undefined,
+                  }}
                 >
-                  <span className="certificate-frame">
-                    <CertificateVisual item={item} />
-                  </span>
-                </button>
-                <h3>{item.title}</h3>
-                <CertificateMeta item={item} />
-              </li>
-            ))}
-            {others.length > 0 && (
-              <li className={`certificate-slide ${activeIndex === highlights.length ? "is-active" : ""}`}>
-                <div className="certificate-more">
-                  <p className="certificate-count">+{others.length}</p>
-                  <h3>More certificates</h3>
-                  <ul>
-                    {others.map((item) => (
-                      <li key={item.title}>
-                        {item.verifyUrl ? (
-                          <a href={item.verifyUrl} target="_blank" rel="noopener noreferrer">
-                            {item.title} (verify)
-                          </a>
-                        ) : (
-                          item.title
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            )}
+                  <button
+                    className="certificate-card"
+                    type="button"
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={`View ${item.title} certificate`}
+                    onClick={() => (isActive ? setSelected(item) : goTo(index))}
+                  >
+                    <span className="certificate-frame">
+                      <CertificateVisual item={item} />
+                    </span>
+                  </button>
+                  <h3>{item.title}</h3>
+                  <CertificateMeta item={item} linkTabIndex={isActive ? 0 : -1} />
+                </li>
+              );
+            })}
           </ul>
 
           <div className="certificate-footer">
             <div className="certificate-controls">
-              <button type="button" aria-label="Previous certificate" disabled={activeIndex === 0} onClick={() => goTo(activeIndex - 1)}>
+              <button type="button" aria-label="Previous certificate" onClick={() => step(-1)}>
                 <ChevronLeft size={20} aria-hidden="true" />
               </button>
               <div className="certificate-dots">
-                {Array.from({ length: slideCount }, (_, index) => (
+                {items.map((item, index) => (
                   <button
-                    className={index === activeIndex ? "is-active" : ""}
-                    key={index}
+                    className={index === active ? "is-active" : ""}
+                    key={item.title}
                     type="button"
-                    aria-label={`Go to slide ${index + 1} of ${slideCount}`}
-                    aria-current={index === activeIndex ? "true" : undefined}
+                    aria-label={`Show certificate ${index + 1} of ${count}`}
+                    aria-current={index === active ? "true" : undefined}
                     onClick={() => goTo(index)}
                   />
                 ))}
               </div>
-              <button type="button" aria-label="Next certificate" disabled={activeIndex === slideCount - 1} onClick={() => goTo(activeIndex + 1)}>
+              <button type="button" aria-label="Next certificate" onClick={() => step(1)}>
                 <ChevronRight size={20} aria-hidden="true" />
               </button>
             </div>
             <a className="button button-secondary certificate-all" href={allUrl} target="_blank" rel="noopener noreferrer">
-              View all {items.length} certificates
+              View all certificates
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
