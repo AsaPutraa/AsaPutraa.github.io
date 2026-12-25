@@ -105,7 +105,20 @@ export default function CertificatesPage() {
           <a className="brand" href="/">
             <span className="brand-name">{portfolio.personal.name}</span>
           </a>
-          <a className="cert-page-back" href="/#certifications">
+          <a
+            className="cert-page-back"
+            href="/#certifications"
+            onClick={(event) => {
+              try {
+                if (sessionStorage.getItem("portfolio_return_scroll_y") !== null) {
+                  event.preventDefault();
+                  window.location.href = "/";
+                }
+              } catch {
+                // Fall back to /#certifications
+              }
+            }}
+          >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to certificates
           </a>

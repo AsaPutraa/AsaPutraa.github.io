@@ -45,11 +45,27 @@ export default function App() {
       return false;
     };
 
-    const hash = window.location.hash;
-    const hashTarget = hash ? document.getElementById(hash.slice(1)) : null;
-    if (hashTarget) {
-      lenis.scrollTo(hashTarget, { immediate: true, offset: -74 });
-      hashTarget.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
+    let savedScrollY = null;
+    try {
+      const raw = sessionStorage.getItem("portfolio_return_scroll_y");
+      if (raw !== null) {
+        savedScrollY = Number(raw);
+        sessionStorage.removeItem("portfolio_return_scroll_y");
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+
+    if (savedScrollY !== null && Number.isFinite(savedScrollY)) {
+      lenis.scrollTo(savedScrollY, { immediate: true });
+      revealItems.forEach((el) => revealIfInView(el));
+    } else {
+      const hash = window.location.hash;
+      const hashTarget = hash ? document.getElementById(hash.slice(1)) : null;
+      if (hashTarget) {
+        lenis.scrollTo(hashTarget, { immediate: true, offset: -74 });
+        hashTarget.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
+      }
     }
 
     if (!("IntersectionObserver" in window)) {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import { certificates, driveFileUrl, driveThumbnail } from "../data/certificates";
@@ -31,11 +31,7 @@ export default function Certifications() {
   const wrap = useCallback((n) => ((n % total) + total) % total, [total]);
 
   const [activeStep, setActiveStep] = useState(() => Math.floor(Math.random() * total));
-  const [paused, setPaused] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const dragStart = useRef(null);
-  const didDrag = useRef(false);
 
   const activeIndex = wrap(activeStep);
   const active = featured[activeIndex];
@@ -75,14 +71,6 @@ export default function Certifications() {
   }, [activeStep, wrap]);
 
   useEffect(() => {
-    if (paused || zoomed || dragStart.current !== null) {
-      return undefined;
-    }
-    const timer = window.setInterval(() => moveBy(1), 5800);
-    return () => window.clearInterval(timer);
-  }, [activeStep, paused, zoomed, moveBy]);
-
-  useEffect(() => {
     if (!zoomed) return undefined;
     const handleKey = (event) => {
       if (event.key === "Escape") setZoomed(false);
@@ -97,30 +85,6 @@ export default function Certifications() {
       window.removeEventListener("keydown", handleKey);
     };
   }, [zoomed, moveBy]);
-
-  const onPointerDown = (event) => {
-    if (event.target.closest("a")) return;
-    dragStart.current = event.clientX;
-    didDrag.current = false;
-    setPaused(true);
-  };
-
-  const onPointerMove = (event) => {
-    if (dragStart.current === null) return;
-    const delta = event.clientX - dragStart.current;
-    if (Math.abs(delta) > 8) didDrag.current = true;
-    setDragOffset(delta);
-  };
-
-  const finishDrag = (event) => {
-    if (dragStart.current === null) return;
-    const delta = event.clientX - dragStart.current;
-    dragStart.current = null;
-    setDragOffset(0);
-    setPaused(false);
-    if (Math.abs(delta) < 48) return;
-    moveBy(delta < 0 ? 1 : -1);
-  };
 
   const onKeyDown = (event) => {
     if (zoomed) return;
@@ -149,24 +113,11 @@ export default function Certifications() {
           data-reveal="zoom"
           tabIndex={0}
           onKeyDown={onKeyDown}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => {
-            if (dragStart.current === null) setPaused(false);
-          }}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured certificates"
         >
-          <div
-            className={`cert-peek-stage ${dragOffset !== 0 ? "is-dragging" : ""}`}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={finishDrag}
-            onPointerCancel={finishDrag}
-            onPointerLeave={finishDrag}
-          >
+          <div className="cert-peek-stage">
             {CARD_SLOTS.map((slot) => {
               const id = activeStep + slot;
               const cert = featured[wrap(id)];
@@ -180,7 +131,7 @@ export default function Certifications() {
                   key={id}
                   className={`cert-peek-slot ${isActive ? "is-active" : ""} ${abs === 1 ? "is-peek" : ""} ${abs >= 2 ? "is-edge" : ""}`}
                   style={{
-                    transform: `translate3d(calc(-50% + ${xShift}% + ${dragOffset}px), -50%, 0) scale(${scale})`,
+                    transform: `translate3d(calc(-50% + ${xShift}%), -50%, 0) scale(${scale})`,
                     zIndex: 10 - abs,
                   }}
                   aria-hidden={!isActive}
@@ -191,7 +142,6 @@ export default function Certifications() {
                     tabIndex={abs <= 1 ? 0 : -1}
                     aria-label={isActive ? `Enlarge ${cert.title}` : `Show ${cert.title}`}
                     onClick={() => {
-                      if (didDrag.current) return;
                       if (isActive) {
                         setZoomed(true);
                       } else {
@@ -264,7 +214,17 @@ export default function Certifications() {
         </div>
 
         <div className="certifications-footer" data-reveal="up" style={{ "--reveal-delay": "90ms" }}>
-          <a className="button button-primary" href="/certificates.html">
+          <a
+            className="button button-primary"
+            href="/certificates.html"
+            onClick={() => {
+              try {
+                sessionStorage.setItem("portfolio_return_scroll_y", String(Math.round(window.scrollY)));
+              } catch {
+                // Ignore storage errors in restricted browsing modes
+              }
+            }}
+          >
             View all {certificates.length} certificates
             <ArrowRight size={16} aria-hidden="true" />
           </a>
