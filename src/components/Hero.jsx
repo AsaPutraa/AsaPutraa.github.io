@@ -1,4 +1,4 @@
-import { ArrowRight, Github, MapPin, MoveRight } from "lucide-react";
+import { ArrowRight, Award, Github, MapPin, MoveRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import CvButton from "./CvButton";
 
@@ -27,6 +27,10 @@ export default function Hero() {
               <ArrowRight size={17} aria-hidden="true" />
             </a>
             <CvButton />
+            <a className="button button-secondary" href="#certifications">
+              <Award size={17} aria-hidden="true" />
+              Certificates
+            </a>
             <a
               className="icon-link"
               href={personal.github}

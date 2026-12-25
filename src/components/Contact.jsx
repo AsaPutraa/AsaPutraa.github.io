@@ -8,7 +8,7 @@ export default function Contact() {
     <section className="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="container contact-layout">
         <div className="contact-copy" data-reveal>
-          <p className="eyebrow">06 / Contact</p>
+          <p className="eyebrow">07 / Contact</p>
           <h2 id="contact-heading">Let's Connect</h2>
           <p>Terbuka untuk peluang entry-level IT Support dan Desktop Support di Jakarta dan Jabodetabek.</p>
         </div>

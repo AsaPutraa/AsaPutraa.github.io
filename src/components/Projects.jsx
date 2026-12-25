@@ -129,7 +129,7 @@ export default function Projects() {
     <section className="section section-muted" id="projects" aria-labelledby="projects-heading">
       <div className="container">
         <SectionHeading
-          eyebrow="05 / Selected Work"
+          eyebrow="06 / Selected Work"
           title="Projects"
           id="projects-heading"
           description="Hands-on work that shows practical integration, testing, and problem solving."
